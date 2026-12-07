@@ -1,4 +1,4 @@
-name: CI/CD
+name: CI/CD + SLSA Build Provenance
 
 on:
   push:
@@ -113,3 +113,18 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  provenance:
+    needs: [build-and-push]
+    permissions:
+      actions: read
+      id-token: write
+      packages: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_container_slsa3.yml@v2.1.0
+    with:
+      image: ${{ vars.DOCKERHUB_USERNAME }}/cicd-demo-app
+      digest: ${{ needs.build-and-push.outputs.image_digest }}
+      registry-username: ${{ vars.DOCKERHUB_USERNAME }}
+      private-repository: true
+    secrets:
+      registry-password: ${{ secrets.DOCKERHUB_PUSHTOKEN }}
