@@ -1,0 +1,5 @@
+# Require explicit review for CI/CD and deployment-sensitive files
+.github/workflows/* @WDHorn1
+Dockerfile @WDHorn1
+requirements.txt @WDHorn1
+CODEOWNERS @WDHorn1
