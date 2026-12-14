@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://openvex.dev/docs/public/vex-516e84dd5835a3c660fe4a3b110d6e93d430b72a913789f7e9d3d1ac3300cbae",
+  "author": "lab@example.com",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2019-11324"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/urllib3@1.24.1"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "timestamp": "2026-12-10T20:44:35.212779238Z"
+    }
+  ],
+  "timestamp": "2026-12-10T20:44:35Z"
+}
